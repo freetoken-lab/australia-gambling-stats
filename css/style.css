@@ -31,6 +31,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -112,6 +113,8 @@ a:hover { color: var(--text); }
 
 .nav-toggle {
   display: none;
+  flex-shrink: 0;
+  margin-left: auto;
   background: none;
   border: none;
   cursor: pointer;
@@ -623,6 +626,10 @@ h2 {
 }
 
 @media (max-width: 768px) {
+  /* Logo must shrink on phones, otherwise it pushes the burger button off-screen */
+  .header-inner { gap: 8px; }
+  .logo { flex: 0 1 auto; min-width: 0; overflow: hidden; max-width: calc(100% - 56px); }
+  .logo-svg { height: min(48px, 12vw); width: auto; max-width: none; flex-shrink: 0; }
   .site-header .main-nav { display: none; }
   .site-header .main-nav.open {
     display: flex;

@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Dropdown toggles on mobile
     document.querySelectorAll('.has-dropdown > a').forEach(function (link) {
       link.addEventListener('click', function (e) {
-        if (window.innerWidth <= 768) {
+        if (window.innerWidth <= 1180) {
           e.preventDefault();
           link.parentElement.classList.toggle('open');
         }

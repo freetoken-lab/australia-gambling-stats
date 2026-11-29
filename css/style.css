@@ -615,21 +615,12 @@ h2 {
 .copyright a { color: rgba(255,255,255,0.45); }
 
 /* ===================== RESPONSIVE ===================== */
-@media (max-width: 1024px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-  .hero-stats { grid-template-columns: repeat(4, 1fr); }
-  .two-col { grid-template-columns: 1fr; gap: 36px; }
-  .pokies-spotlight { grid-template-columns: 1fr; gap: 36px; }
-  .sports-grid { grid-template-columns: 1fr 1fr; }
-  .footer-top { grid-template-columns: 1fr 1fr; }
-  .state-grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-@media (max-width: 768px) {
-  /* Logo must shrink on phones, otherwise it pushes the burger button off-screen */
+/* Burger menu on phones AND tablets / small laptops (the full nav bar needs ~1180px) */
+@media (max-width: 1180px) {
+  /* Logo must shrink, otherwise it pushes the burger button off-screen */
   .header-inner { gap: 8px; }
   .logo { flex: 0 1 auto; min-width: 0; overflow: hidden; max-width: calc(100% - 56px); }
-  .logo-svg { height: min(48px, 12vw); width: auto; max-width: none; flex-shrink: 0; }
+  .logo-svg { height: min(56px, 12vw); width: auto; max-width: none; flex-shrink: 0; }
   .site-header .main-nav { display: none; }
   .site-header .main-nav.open {
     display: flex;
@@ -648,6 +639,19 @@ h2 {
   .has-dropdown .dropdown { position: static; display: none; background: rgba(255,255,255,0.05); }
   .has-dropdown.open .dropdown { display: flex; }
   .nav-toggle { display: flex; }
+}
+
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  .two-col { grid-template-columns: 1fr; gap: 36px; }
+  .pokies-spotlight { grid-template-columns: 1fr; gap: 36px; }
+  .sports-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .state-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .news-grid { grid-template-columns: 1fr 1fr; }
   .author-grid { grid-template-columns: 1fr; }
@@ -691,3 +695,13 @@ h2 {
 .hub-news li a { font-weight: 600; color: var(--mid-green); text-decoration: none; }
 .hub-news li a:hover { text-decoration: underline; }
 .hub-news time { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* Mobile overflow fix: grid/flex children may shrink below their content width,
+   so wide tables and stat cards scroll inside their wrappers instead of widening the page */
+.content-grid > *, .container > *, .article-body { min-width: 0; }
+.article-body img, .article-body svg, .article-body canvas { max-width: 100%; }
+
+/* Charts: let chart cards shrink on very narrow phones (Chart.js then resizes to fit) */
+[class*="grid"] > *, .chart-wrap { min-width: 0; }
+.chart-wrap { max-width: 100%; position: relative; }
+canvas { max-width: 100%; }

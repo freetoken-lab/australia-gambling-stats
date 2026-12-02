@@ -4,7 +4,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://betinaustralia.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://betinaustralia.com/poker</loc>
-    <lastmod>2025-05-12</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -121,6 +121,13 @@
   <url>
     <loc>https://betinaustralia.com/casino/entain-austrac-185-million-settlement</loc>
     <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://betinaustralia.com/poker/trident-poker-series-singapore-poker-cruise</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
